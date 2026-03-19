@@ -1,0 +1,169 @@
+:root {
+  --bg-dark: #0a0a12;
+  --glass: rgba(255, 255, 255, 0.03);
+  --pink: #ff007a;
+  --purple: #8a2be2;
+  --text-main: #ffffff;
+  --border: rgba(255, 255, 255, 0.08);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+body { background: var(--bg-dark); color: var(--text-main); overflow: hidden; }
+
+/* ФОН С ЭФФЕКТОМ ГЛУБИНЫ */
+.todo-viewport {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at top right, #1d0a2d 0%, var(--bg-dark) 100%);
+  padding: 20px;
+  position: relative;
+}
+
+.blob {
+  position: absolute;
+  width: 400px; height: 400px;
+  filter: blur(100px);
+  border-radius: 50%;
+  opacity: 0.3;
+}
+.blob-pink { background: var(--pink); top: -100px; left: -100px; }
+.blob-purple { background: var(--purple); bottom: -100px; right: -100px; }
+
+/* КАРТОЧКА ИЗ ТЕМНОГО СТЕКЛА */
+.todo-glass-card {
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(25px);
+  width: 100%;
+  max-width: 460px;
+  padding: 40px;
+  border-radius: 35px;
+  border: 1px solid var(--border);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+  position: relative;
+}
+
+/* Верхнее свечение */
+.todo-glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--pink), transparent);
+}
+
+.todo-header { text-align: center; margin-bottom: 35px; }
+.status-badge { font-size: 10px; color: #00ff88; letter-spacing: 3px; font-weight: 800; margin-bottom: 10px; }
+
+h1 { font-size: 32px; letter-spacing: -1px; font-weight: 900; }
+h1 span { color: var(--pink); text-shadow: 0 0 15px var(--pink); }
+.subtitle { font-size: 11px; color: #666; text-transform: uppercase; margin-top: 5px; }
+
+/* ГРУППА ВВОДА */
+.todo-input-form { display: flex; gap: 12px; margin-bottom: 30px; }
+
+.todo-input-form input {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--border);
+  padding: 16px;
+  border-radius: 14px;
+  color: #fff;
+  transition: 0.3s;
+}
+
+.todo-input-form input:focus { border-color: var(--pink); background: rgba(0, 0, 0, 0.5); outline: none; }
+
+.add-task-btn {
+  background: linear-gradient(45deg, var(--pink), var(--purple));
+  color: white;
+  border: none;
+  padding: 0 25px;
+  border-radius: 14px;
+  font-weight: 900;
+  font-size: 11px;
+  cursor: pointer;
+  transition: 0.3s;
+  letter-spacing: 1px;
+}
+
+.add-task-btn:hover { box-shadow: 0 0 20px rgba(255, 0, 122, 0.5); transform: translateY(-1px); }
+
+/* СПИСОК ЗАДАЧ */
+.task-list { display: grid; gap: 12px; max-height: 380px; overflow-y: auto; padding-right: 8px; }
+
+.task-glass-item {
+  background: var(--glass);
+  backdrop-filter: blur(5px);
+  border: 1px solid var(--border);
+  padding: 18px;
+  border-radius: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: 0.3s;
+  animation: slideIn 0.3s ease forwards;
+}
+
+.task-glass-item:hover { border-color: var(--pink); background: rgba(255, 255, 255, 0.05); }
+
+.task-main { display: flex; align-items: center; gap: 15px; flex: 1; cursor: pointer; }
+
+/* НЕОНОВЫЙ ЧЕКБОКС */
+.neon-checkbox {
+  width: 20px; height: 20px;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s;
+}
+
+.task-glass-item.completed .neon-checkbox { background: var(--pink); border-color: var(--pink); box-shadow: 0 0 10px var(--pink); }
+.check-mark { color: white; font-size: 12px; font-weight: 900; }
+
+.task-text { font-size: 15px; transition: 0.3s; color: #ccc; }
+.task-glass-item.completed .task-text { text-decoration: line-through; color: #444; }
+
+.delete-task-btn {
+  background: transparent;
+  border: none;
+  color: #333;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 8px;
+  transition: 0.2s;
+  opacity: 0;
+}
+
+.task-glass-item:hover .delete-task-btn { opacity: 1; }
+.delete-task-btn:hover { color: var(--pink); transform: scale(1.2); }
+
+/* ФУТЕР */
+.todo-footer {
+  margin-top: 35px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+}
+
+.footer-stat { font-size: 10px; color: #444; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+.footer-stat b { color: var(--pink); }
+
+.empty-state { text-align: center; color: #222; font-style: italic; padding: 40px; font-size: 13px; }
+
+/* АНИМАЦИИ */
+@keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: scale(1); } }
+.fade-in { animation: fadeIn 0.8s ease forwards; }
+
+.pulse { animation: pulse-animation 2s infinite; }
+@keyframes pulse-animation { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
+
+/* СКРОЛЛБАР */
+.task-list::-webkit-scrollbar { width: 4px; }
+.task-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.05); border-radius: 10px; }
+.task-list::-webkit-scrollbar-thumb:hover { background: var(--pink); }
